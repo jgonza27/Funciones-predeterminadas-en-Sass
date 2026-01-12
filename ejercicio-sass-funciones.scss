@@ -1,27 +1,15 @@
 @charset "UTF-8";
 
-// Ejercicio de Funciones Predefinidas de Sass
-// Usando la directiva @use para importar modulos
-
 @use "sass:color";
 @use "sass:list";
 @use "sass:math";
 
-// ==================================================
-// VARIABLES BASE
-// ==================================================
 $color-base: #3498db;
 $color-secundario: #e74c3c;
 $lista-colores: #ff6b6b, #4ecdc4, #45b7d1, #96ceb4;
 
-// ==================================================
-// 1. DARKEN - Oscurecer un color
-// ==================================================
-// La funcion darken() oscurece un color disminuyendo su luminosidad. 
-// Con color. adjust() usamos el parametro $lightness con valor negativo. 
 @mixin aplicar-darken($color, $cantidad) {
   background-color: $color;
-  // Oscurecemos el color reduciendo su luminosidad
   border-color: color.adjust($color, $lightness: -$cantidad);
 }
 
@@ -31,14 +19,8 @@ $lista-colores: #ff6b6b, #4ecdc4, #45b7d1, #96ceb4;
   margin: 10px;
 }
 
-// ==================================================
-// 2. LIGHTEN - Aclarar un color
-// ==================================================
-// La funcion lighten() aclara un color aumentando su luminosidad.
-// Con color.adjust() usamos el parametro $lightness con valor positivo. 
 @mixin aplicar-lighten($color, $cantidad) {
   background-color: $color;
-  // Aclaramos el color aumentando su luminosidad
   color: color.adjust($color, $lightness: $cantidad);
 }
 
@@ -48,32 +30,19 @@ $lista-colores: #ff6b6b, #4ecdc4, #45b7d1, #96ceb4;
   margin: 10px;
 }
 
-// ==================================================
-// 3. MIX - Mezclar dos colores
-// ==================================================
-// La funcion mix() mezcla dos colores en una proporcion especifica.
-// El tercer parametro indica el peso del primer color (por defecto 50%).
 @function crear-color-intermedio($color1, $color2, $peso: 50%) {
-  // Mezclamos dos colores para crear uno intermedio
   @return color.mix($color1, $color2, $peso);
 }
 
 .ejemplo-mix {
   background-color: crear-color-intermedio($color-base, $color-secundario);
-  // Mezcla con mas peso del primer color (70%)
   border-color: crear-color-intermedio($color-base, $color-secundario, 70%);
   padding: 20px;
   margin: 10px;
 }
 
-// ==================================================
-// 4. COMPLEMENT - Color complementario
-// ==================================================
-// La funcion complement() devuelve el color complementario (opuesto en la rueda de color).
-// Esto significa rotar el color 180 grados en el circulo cromatico.
 @mixin tema-complementario($color) {
   background-color: $color;
-  // El color complementario esta en el lado opuesto de la rueda de color
   color: color.complement($color);
 }
 
@@ -84,13 +53,7 @@ $lista-colores: #ff6b6b, #4ecdc4, #45b7d1, #96ceb4;
   font-weight: bold;
 }
 
-// ==================================================
-// 5. INVERT - Invertir un color
-// ==================================================
-// La funcion invert() invierte los valores RGB de un color.
-// Si el color es RGB(r, g, b), el resultado es RGB(255-r, 255-g, 255-b).
 @function invertir-color($color) {
-  // Invertimos todos los valores RGB del color
   @return color.invert($color);
 }
 
@@ -102,47 +65,34 @@ $lista-colores: #ff6b6b, #4ecdc4, #45b7d1, #96ceb4;
   margin: 10px;
 }
 
-// ==================================================
-// 6. PERCENTAGE - Convertir numero a porcentaje
-// ==================================================
-// La funcion percentage() convierte un numero decimal a porcentaje. 
-// Por ejemplo:  0.5 se convierte en 50%, 0.75 en 75%.
 @function calcular-ancho($fraccion) {
-  // Convertimos una fraccion decimal en un valor porcentual
   @return math.percentage($fraccion);
 }
 
 .ejemplo-percentage {
-  width: calcular-ancho(0.5); // 50%
+  width: calcular-ancho(0.5);
   background-color: $color-base;
   padding: 20px;
   margin: 10px;
 
   .hijo-25 {
-    width: calcular-ancho(0.25); // 25%
+    width: calcular-ancho(0.25);
     background-color: $color-secundario;
     padding: 10px;
   }
 
   .hijo-75 {
-    width: calcular-ancho(0.75); // 75%
+    width: calcular-ancho(0.75);
     background-color: color.adjust($color-base, $lightness: 10%);
     padding: 10px;
   }
 }
 
-// ==================================================
-// 7. GRAYSCALE - Convertir a escala de grises
-// ==================================================
-// La funcion grayscale() elimina toda la saturacion de un color,
-// convirtiendolo en su equivalente en escala de grises. 
 @mixin aplicar-grayscale($color) {
   background-color: $color;
-  // Removemos toda la saturacion para obtener escala de grises
   filter: grayscale(100%);
 
   &:hover {
-    // Al hacer hover mostramos la version en escala de grises del color
     background-color: color.grayscale($color);
     filter: none;
   }
@@ -155,13 +105,7 @@ $lista-colores: #ff6b6b, #4ecdc4, #45b7d1, #96ceb4;
   transition: all 0.3s ease;
 }
 
-// ==================================================
-// 8. TRANSPARENTIZE - Agregar transparencia
-// ==================================================
-// La funcion transparentize() reduce la opacidad de un color.
-// Con color.adjust() usamos el parametro $alpha con valor negativo.
 @mixin capa-transparente($color, $nivel-transparencia) {
-  // Reducimos la opacidad del color para hacerlo mas transparente
   background-color: color.adjust($color, $alpha: -$nivel-transparencia);
 }
 
@@ -189,13 +133,7 @@ $lista-colores: #ff6b6b, #4ecdc4, #45b7d1, #96ceb4;
   }
 }
 
-// ==================================================
-// 9. NTH - Obtener elemento de una lista
-// ==================================================
-// La funcion nth() devuelve el elemento en la posicion especificada de una lista.
-// Las listas en Sass empiezan en el indice 1 (no en 0 como en otros lenguajes).
 @function obtener-color($posicion) {
-  // Obtenemos un color especifico de la lista segun su posicion
   @return list.nth($lista-colores, $posicion);
 }
 
@@ -203,37 +141,29 @@ $lista-colores: #ff6b6b, #4ecdc4, #45b7d1, #96ceb4;
   margin: 10px;
 
   .item-1 {
-    // Primer color de la lista (indice 1)
     background-color: obtener-color(1);
     padding: 20px;
     margin-bottom: 5px;
   }
 
   .item-2 {
-    // Segundo color de la lista (indice 2)
     background-color: obtener-color(2);
     padding: 20px;
     margin-bottom: 5px;
   }
 
   .item-3 {
-    // Tercer color de la lista (indice 3)
     background-color: obtener-color(3);
     padding: 20px;
     margin-bottom: 5px;
   }
 
   .item-4 {
-    // Cuarto color de la lista (indice 4)
     background-color: obtener-color(4);
     padding: 20px;
   }
 }
 
-// ==================================================
-// EJEMPLO COMBINADO
-// ==================================================
-// Combinamos varias funciones para crear un componente mas complejo
 .tarjeta-compleja {
   $color-tarjeta: #9b59b6;
 
@@ -242,30 +172,24 @@ $lista-colores: #ff6b6b, #4ecdc4, #45b7d1, #96ceb4;
   margin: 20px;
   border-radius: 10px;
 
-  // Borde usando color oscurecido
   border: 3px solid color.adjust($color-tarjeta, $lightness: -20%);
 
   .header {
-    // Fondo aclarado con transparencia
     background-color: color.adjust($color-tarjeta, $lightness: 10%, $alpha: -0.2);
     padding: 15px;
     margin-bottom: 15px;
 
-    // Texto con color complementario
     color: color.complement($color-tarjeta);
   }
 
   .contenido {
-    // Fondo mezclado con blanco
     background-color: color.mix($color-tarjeta, #ffffff, 30%);
     padding: 20px;
 
-    // Ancho calculado con percentage
     width: math.percentage(0.8);
   }
 
   .footer {
-    // Version en escala de grises
     background-color: color.grayscale($color-tarjeta);
     padding: 10px;
     margin-top: 15px;
